@@ -34,6 +34,8 @@ Le relâchement libère les tensions de la mâchoire, des épaules, de la poitri
 
 Cette pratique est accessible à tous et à tout âge. Elle est également possible en cas de douleurs articulaires ou musculaires. Les exercices sont adaptés selon les possibilités de chacun. Il n'est jamais demandé d'aller au-delà de ses capacités et de s'arrêter en cas de douleurs. 
 
-Des vêtements souples et des chaussures plates sont conseillés pour pratiquer
+Des vêtements souples et des chaussures plates sont conseillés pour pratiquer.
+
+À noter que cette pratique de bien-être ne remplace pas, si besoin, un suivi ou un avis médical.
 
 Si besoin, n’hésitez pas à me contacter depuis « [contactez-moi](#contact) »
