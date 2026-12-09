@@ -1,5 +1,5 @@
 ---
-nom: Parc de Rambouillet ... Prévenez-moi si intéressé(e) depuis "Contact"
+nom: Parc de Rambouillet                   ... Prévenez-moi si intéressé(e) depuis "Contact"
 latitude: 48.64703
 longitude: 1.811268
 autreLieu:
