@@ -6,7 +6,7 @@ rdv:
   annule: Annulé
   lienPratique: Quelle pratique et tenue ?
   lienLieu: Où ?
-  lienContact: Une question ?
+  lienContact: Une question ? Me prévenir ?
   repli: Changement de lieu
 pratique:
   accent: au cœur de la nature
