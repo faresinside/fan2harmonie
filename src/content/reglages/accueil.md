@@ -2,7 +2,7 @@
 accroche: 1 heure pour vous…
 titre: Qi Gong
 sousTitre: Animation découverte
-devise: Respirez, Bougez, Équilibrez-vous ... Un moment rien qu'à vous
+devise: Respirez, Bougez, Équilibrez-vous ... Un moment RIEN qu'à vous
 infos:
   - Parc de Rambouillet
   - Week-end ... Dates & Détails sur ces pages
