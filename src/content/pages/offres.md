@@ -29,6 +29,8 @@ La proposition de cette séance est détaillée dans l’onglet [La pratique](/#
 
 Ces séances sont organisées quand le temps le permet ... Venez nombreux !
 
+Pour y participer, rien de plus simple, envoyez-moi un message depuis l'onglet [Contact](/#contact) 
+
 ## Séances matinales de réveil articulaire et musculaire en milieu professionnel
 
 **Bien commencer sa journée grâce au réveil corporel**
