@@ -1,6 +1,6 @@
 ---
 rdv:
-  accent: Rejoignez-moi & Prévenez-moi via
+  accent: Rejoignez-moi & Prévenez-moi
   aucuneDate: Prochaines dates bientôt
   prochain: Prochain rendez-vous
   annule: Annulé
