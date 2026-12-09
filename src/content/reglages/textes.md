@@ -19,7 +19,7 @@ qigong:
 qui:
   accent: un projet qui me ressemble
 contact:
-  accent: une question ? Me prévenir ?
+  accent: Une question ? Me prévenir ?
   invitation: Si besoin, n’hésitez pas à me contacter.
   reponse: Je vous réponds dès que possible.
   libelleEmail: Par e-mail
