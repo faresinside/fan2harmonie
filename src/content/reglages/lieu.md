@@ -1,7 +1,7 @@
 ---
 nom: Parc de Rambouillet
-latitude: 48.64703
-longitude: 1.811268
+latitude: 48.8584
+longitude: 2.2945
 autreLieu:
   nom: Jardin de la Motte, à Rambouillet
   indications: |-
