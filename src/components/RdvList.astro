@@ -13,18 +13,27 @@
 import type { Rendezvous } from '../lib/schemas';
 import { formatDateFr, heureFr, isCancelled } from '../lib/rendezvous';
 import { petitsTextes } from '../lib/textes';
+import { ancreDuLieu } from '../lib/lieu';
 
 interface Props {
   /** `habituel` : la séance a lieu au lieu habituel (ni lieu propre, ni repli). */
   items: (Rendezvous & { habituel?: boolean })[];
   /** Vrai s'il y a un autre lieu (par mauvais temps) : le lieu de chaque séance mène alors à son propre encadré. */
   avecAutreLieu?: boolean;
+  /** Lieux en plus (« Autres lieux ») : un rendez-vous dont le lieu porte leur nom mène à leur encadré. */
+  lieuxEnPlus?: { id: string; nom?: string | undefined }[];
 }
 
-const { items, avecAutreLieu = false } = Astro.props;
+const { items, avecAutreLieu = false, lieuxEnPlus = [] } = Astro.props;
 /** Ancre de l'encadré du lieu d'une séance (« Le lieu », section « La pratique ») ; lieu propre à la séance : aucune. */
-const ancreLieu = (r: { habituel?: boolean; repli?: boolean }) =>
-  r.repli ? '#lieu-autre' : r.habituel ? (avecAutreLieu ? '#lieu-habituel' : '#lieu') : undefined;
+const ancreLieu = (r: { lieu?: string | undefined; habituel?: boolean; repli?: boolean }) =>
+  r.repli
+    ? '#lieu-autre'
+    : r.habituel
+      ? avecAutreLieu
+        ? '#lieu-habituel'
+        : '#lieu'
+      : ancreDuLieu(r.lieu ?? '', lieuxEnPlus);
 // Textes fixes de la section (réglages « Petits textes du site »).
 const { rdv: textes } = await petitsTextes();
 

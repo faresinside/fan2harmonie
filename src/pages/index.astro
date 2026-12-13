@@ -21,6 +21,7 @@ import IconSouffle from '../components/IconSouffle.astro';
 import IconLotus from '../components/IconLotus.astro';
 import { upcoming } from '../lib/rendezvous';
 import { lieuDeSeance } from '../lib/lieu';
+import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 import { dernieresActualites } from '../lib/actualites';
 import { petitsTextes } from '../lib/textes';
 
@@ -73,6 +74,22 @@ const autreLieu = autreNom
     }
   : undefined;
 
+// Lieux en plus (« Autres lieux », par exemple en vidéo) : affichés seulement avec un titre et un texte. Le texte est en
+// Markdown (gras, italique, liens comme « [contactez-moi](#contact) »), écrit par Stéphanie dans l'administration.
+const markdown = await createMarkdownProcessor();
+const lieuxEnPlus = await Promise.all(
+  (lieu.autresLieux ?? [])
+    .filter((l) => l.titre?.trim() && l.texte?.trim())
+    .map(async (l, i) => ({
+      id: `lieu-plus-${i + 1}`,
+      titre: l.titre!.trim(),
+      nom: l.nom?.trim() || undefined,
+      icone: l.icone ?? 'aucune',
+      html: (await markdown.render(l.texte!)).code,
+      gps: l.latitude !== undefined && l.longitude !== undefined ? { lat: l.latitude, lon: l.longitude } : undefined,
+    })),
+);
+
 // Lieu résolu une fois pour toutes : liste des rendez-vous et données structurées affichent le même nom.
 const rendezvous = upcoming(
   (await getCollection('rendezvous')).map((r) => r.data),
@@ -105,7 +122,7 @@ const actualites = await Promise.all(
     <Hero accueil={accueil} />
 
     <Section id="rdv" titre={menu.titreRdv} accent={textes.rdv.accent} ton="chaud" mise="centree">
-      <RdvList items={rendezvous} avecAutreLieu={Boolean(autreNom)} />
+      <RdvList items={rendezvous} avecAutreLieu={Boolean(autreNom) || lieuxEnPlus.length > 0} lieuxEnPlus={lieuxEnPlus} />
     </Section>
 
     <Section id="pratique" titre={pratique.titre} accent={textes.pratique.accent}>
@@ -119,6 +136,7 @@ const actualites = await Promise.all(
         lien={textes.pratique.lienCarte}
         titreHabituel={textes.pratique.titreLieuHabituel}
         autre={autreLieu}
+        enPlus={lieuxEnPlus}
       >
         {
           avecIndications && (

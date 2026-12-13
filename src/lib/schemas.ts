@@ -83,6 +83,9 @@ export const accueilSchema = z.object({
 
 export type Accueil = z.infer<typeof accueilSchema>;
 
+/** Dessins possibles d'un lieu en plus (« Autres lieux ») ; « aucune » : pas de dessin. */
+export const ICONES_LIEU = ['video', 'flocon', 'maison', 'aucune'] as const;
+
 /** Lieu de la pratique (src/content/reglages/lieu.md ; les indications d'accès sont le corps du fichier). */
 export const lieuSchema = z.object({
   nom: z.string().min(1).max(120),
@@ -96,6 +99,23 @@ export const lieuSchema = z.object({
       latitude: z.number().min(-90).max(90).optional(),
       longitude: z.number().min(-180).max(180).optional(),
     })
+    .optional(),
+  /**
+   * Lieux en plus (par exemple en vidéo par WhatsApp), chacun dans son encadré sous les autres. Tout facultatif : un
+   * encadré sans titre ou sans texte n'est pas affiché, et ne bloque jamais la mise en ligne.
+   */
+  autresLieux: z
+    .array(
+      z.object({
+        titre: z.string().trim().max(100).optional(),
+        nom: z.string().trim().max(60).optional(),
+        icone: z.enum(ICONES_LIEU).optional(),
+        texte: z.string().trim().max(1500).optional(),
+        latitude: z.number().min(-90).max(90).optional(),
+        longitude: z.number().min(-180).max(180).optional(),
+      }),
+    )
+    .max(4)
     .optional(),
 });
 

@@ -18,11 +18,13 @@ test("la page d'accueil répond et a un h1", async ({ page }) => {
 test('le lieu de la pratique garde ses coordonnées et son lien Google Maps', async ({ page }) => {
   await page.goto('/');
   const pratique = page.locator('#pratique');
-  await expect(pratique).toContainText('48,64703° N, 1,811268° E');
+  const { latitude, longitude } = enTeteMd<{ latitude: number; longitude: number }>('src/content/reglages/lieu.md');
+  const fr = (n: number) => String(n).replace('.', ',');
+  await expect(pratique).toContainText(`${fr(latitude)}° N, ${fr(longitude)}° E`);
   // Premier lien : le lieu habituel (le second, s'il existe, est celui de l'autre lieu, par mauvais temps).
   await expect(pratique.getByRole('link', { name: T.pratique.lienCarte }).first()).toHaveAttribute(
     'href',
-    'https://www.google.com/maps/search/?api=1&query=48.64703,1.811268',
+    `https://www.google.com/maps/search/?api=1&query=${latitude},${longitude}`,
   );
 });
 
@@ -84,4 +86,20 @@ test("l'accueil affiche les textes réglés (titre, infos, bouton, bienfaits dan
     'Souplesse',
   ]);
   await expect(bienfaits.locator('svg')).toHaveCount(4);
+});
+
+test('autres lieux (par exemple en vidéo) : un encadré par lieu complet, texte mis en forme, liens internes valides', async ({ page }) => {
+  const { autresLieux = [] } = enTeteMd<{ autresLieux?: { titre?: string; texte?: string }[] }>('src/content/reglages/lieu.md');
+  const complets = autresLieux.filter((l) => l.titre?.trim() && l.texte?.trim());
+  await page.goto('/');
+  const encadres = page.locator('#lieu .lieu-carte--plus');
+  await expect(encadres).toHaveCount(complets.length);
+  for (const [i, l] of complets.entries()) {
+    await expect(encadres.nth(i).locator('.lieu-carte__titre')).toHaveText(l.titre!.trim());
+    // Aucun Markdown brut affiché (« [ » ou « ](# » restés en texte) ; chaque lien interne mène à une section qui existe.
+    await expect(encadres.nth(i)).not.toContainText('](');
+    for (const href of await encadres.nth(i).locator('a[href^="#"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')))) {
+      await expect(page.locator(href!)).toHaveCount(1);
+    }
+  }
 });

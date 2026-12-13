@@ -101,6 +101,14 @@ describe('lieuSchema', () => {
     expect(lieuSchema.safeParse(base).success).toBe(true);
   });
 
+  it('autres lieux : facultatifs, encadré incomplet accepté, 4 au maximum, dessin de la liste seulement', () => {
+    expect(lieuSchema.safeParse({ ...base, autresLieux: [] }).success).toBe(true);
+    expect(lieuSchema.safeParse({ ...base, autresLieux: [{}] }).success).toBe(true);
+    expect(lieuSchema.safeParse({ ...base, autresLieux: [{ titre: 'Froid', texte: '[contactez-moi](#contact)', icone: 'video' }] }).success).toBe(true);
+    expect(lieuSchema.safeParse({ ...base, autresLieux: [{ icone: 'fusee' }] }).success).toBe(false);
+    expect(lieuSchema.safeParse({ ...base, autresLieux: Array.from({ length: 5 }, () => ({})) }).success).toBe(false);
+  });
+
   it('autre lieu : facultatif, et un bloc vide ou incomplet (vidé dans l’administration) reste accepté', () => {
     expect(lieuSchema.safeParse({ ...base, autreLieu: {} }).success).toBe(true);
     expect(lieuSchema.safeParse({ ...base, autreLieu: { titre: 'Par mauvais temps', indications: 'Au jardin.' } }).success).toBe(true);

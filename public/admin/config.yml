@@ -89,7 +89,7 @@ collections:
         label: Lieu
         widget: string
         required: false
-        hint: Laissez vide pour le lieu habituel (celui de « Lieu de la pratique » dans les réglages du site), sauf si la séance a lieu ailleurs.
+        hint: Laissez vide pour le lieu habituel (celui de « Lieu de la pratique » dans les réglages du site), sauf si la séance a lieu ailleurs. Pour une séance en vidéo, écrivez le nom court de l’encadré (par exemple « En vidéo sur WhatsApp »).
       - name: repli
         label: Au lieu par mauvais temps
         widget: boolean
@@ -362,6 +362,61 @@ collections:
                 min: -90
                 max: 90
                 hint: Pour afficher le lien Google Maps. Dans Google Maps, un clic droit sur le lieu donne ces deux nombres.
+              - name: longitude
+                label: Longitude (facultatif)
+                widget: number
+                value_type: float
+                required: false
+                min: -180
+                max: 180
+                hint: Le deuxième nombre donné par Google Maps. Sans latitude et longitude, pas de lien vers la carte.
+          - name: autresLieux
+            label: Autres lieux (par exemple en vidéo)
+            label_singular: Lieu en plus
+            widget: list
+            required: false
+            collapsed: true
+            max: 4
+            summary: '{{titre}}'
+            hint: D’autres façons de pratiquer, chacune dans son encadré sous les lieux habituels (par exemple les séances en vidéo par WhatsApp). 4 au maximum. Un encadré sans titre ou sans texte n’est pas affiché.
+            fields:
+              - name: titre
+                label: Titre de l’encadré
+                widget: string
+                maxlength: 100
+                pattern: ['\S', 'Écrivez au moins un caractère visible.']
+                hint: Par exemple « Par températures froides », 100 caractères au maximum.
+              - name: nom
+                label: Nom court (facultatif)
+                widget: string
+                required: false
+                maxlength: 60
+                hint: 'Par exemple « En vidéo sur WhatsApp ». Écrivez exactement ce nom dans le champ « Lieu » d’un rendez-vous : le lieu du rendez-vous mènera à cet encadré.'
+              - name: icone
+                label: Dessin
+                widget: select
+                default: video
+                options:
+                  - { label: Caméra (vidéo), value: video }
+                  - { label: Flocon (froid), value: flocon }
+                  - { label: Maison (en salle), value: maison }
+                  - { label: Aucun dessin, value: aucune }
+                hint: Le petit dessin à côté du titre.
+              - name: texte
+                label: Texte
+                widget: markdown
+                modes: [rich_text]
+                buttons: [bold, italic, link]
+                editor_components: []
+                hint: 'Pour un lien vers le formulaire de contact : sélectionnez les mots, cliquez sur le bouton lien et écrivez #contact. Laissez une ligne vide entre deux paragraphes.'
+              - name: latitude
+                label: Latitude (facultatif)
+                widget: number
+                value_type: float
+                required: false
+                min: -90
+                max: 90
+                hint: Seulement pour un lieu où l’on se rend. Dans Google Maps, un clic droit sur le lieu donne ces deux nombres.
               - name: longitude
                 label: Longitude (facultatif)
                 widget: number

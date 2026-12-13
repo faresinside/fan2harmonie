@@ -16,6 +16,15 @@ export interface AutreLieu {
   gps?: Gps | undefined;
 }
 
+/** Lieu en plus (« Autres lieux ») : titre, dessin, texte déjà mis en forme (Markdown de l'administration), GPS facultatif. */
+export interface LieuEnPlus {
+  id: string;
+  titre: string;
+  icone: 'video' | 'flocon' | 'maison' | 'aucune';
+  html: string;
+  gps?: Gps | undefined;
+}
+
 interface Props {
   gps: Gps;
   /** Titre du bloc et texte du lien (réglages « Petits textes du site »). */
@@ -24,15 +33,16 @@ interface Props {
   /** Titre de l'encadré du lieu habituel, affiché seulement s'il y a un autre lieu (« Par beau temps »). */
   titreHabituel: string;
   autre?: AutreLieu | undefined;
+  enPlus?: LieuEnPlus[];
 }
 
-const { gps, titre, lien, titreHabituel, autre } = Astro.props;
+const { gps, titre, lien, titreHabituel, autre, enPlus = [] } = Astro.props;
 ---
 
 <div class="lieu" id="lieu">
   <p class="lieu__titre">{titre}</p>
   {
-    autre ? (
+    autre || enPlus.length > 0 ? (
       <div class="lieux">
         <section class="lieu-carte" id="lieu-habituel">
           <h3 class="lieu-carte__titre">
@@ -50,6 +60,7 @@ const { gps, titre, lien, titreHabituel, autre } = Astro.props;
             {lien} <span class="lieu__aide">(s’ouvre dans un nouvel onglet)</span>
           </a>
         </section>
+{autre && (
         <section class="lieu-carte lieu-carte--autre" id="lieu-autre">
           <h3 class="lieu-carte__titre">
             <IconeTrait nom="pluie" class="lieu-carte__icone">
@@ -73,6 +84,41 @@ const { gps, titre, lien, titreHabituel, autre } = Astro.props;
             </a>
           )}
         </section>
+        )}
+        {enPlus.map((l) => (
+          <section class="lieu-carte lieu-carte--plus" id={l.id}>
+            <h3 class="lieu-carte__titre">
+              {l.icone === 'video' && (
+                <IconeTrait nom="video" class="lieu-carte__icone">
+                  <rect x="6" y="14" width="26" height="20" rx="4" />
+                  <path d="M32 21l10-6v18l-10-6z" />
+                </IconeTrait>
+              )}
+              {l.icone === 'flocon' && (
+                <IconeTrait nom="flocon" class="lieu-carte__icone">
+                  <path d="M24 6v36M8.4 15l31.2 18M8.4 33l31.2-18M19 9l5 4 5-4M19 39l5-4 5 4" />
+                </IconeTrait>
+              )}
+              {l.icone === 'maison' && (
+                <IconeTrait nom="maison" class="lieu-carte__icone">
+                  <path d="M8 22L24 9l16 13M12 19v20h24V19M20 39V28h8v11" />
+                </IconeTrait>
+              )}
+              {l.titre}
+            </h3>
+            <div class="lieu-carte__texte lieu-carte__markdown" set:html={l.html} />
+            {l.gps && (
+              <p class="lieu__gps">
+                Coordonnées GPS : <span class="lieu__coordonnees">{coordonneesFr(l.gps)}</span>
+              </p>
+            )}
+            {l.gps && (
+              <a class="lieu__lien" href={lienCarte(l.gps)} target="_blank" rel="noopener noreferrer">
+                {lien} <span class="lieu__aide">(s’ouvre dans un nouvel onglet)</span>
+              </a>
+            )}
+          </section>
+        ))}
       </div>
     ) : (
       <>
@@ -176,5 +222,21 @@ const { gps, titre, lien, titreHabituel, autre } = Astro.props;
 
   .lieu-carte__texte {
     margin-top: 0.5rem;
+  }
+
+  .lieu-carte--plus {
+    background-color: color-mix(in srgb, var(--foret) 6%, var(--creme));
+  }
+
+  .lieu-carte--plus :global(.lieu-carte__icone) {
+    color: var(--foret);
+  }
+
+  .lieu-carte__markdown :global(p + p) {
+    margin-top: 0.5rem;
+  }
+
+  .lieu-carte__markdown :global(a) {
+    font-weight: 600;
   }
 </style>

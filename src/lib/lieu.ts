@@ -21,3 +21,15 @@ export function lieuDeSeance(
   const propre = seance.lieu?.trim();
   return { lieu: propre || lieuHabituel, repli: false, habituel: !propre };
 }
+
+/** Comparaison de noms de lieux : sans espaces autour, sans différence de majuscules. */
+export const memeNom = (a: string, b: string) => a.trim().toLocaleLowerCase('fr') === b.trim().toLocaleLowerCase('fr');
+
+/**
+ * Ancre de l'encadré d'un lieu écrit à la main dans un rendez-vous : celle du lieu en plus qui porte exactement ce nom
+ * (majuscules et espaces autour ignorés), sinon aucune.
+ */
+export function ancreDuLieu(lieu: string, lieuxEnPlus: readonly { nom?: string | undefined; id: string }[]): string | undefined {
+  const trouve = lieuxEnPlus.find((l) => l.nom && memeNom(l.nom, lieu));
+  return trouve ? `#${trouve.id}` : undefined;
+}

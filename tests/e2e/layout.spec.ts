@@ -59,7 +59,9 @@ test.describe('structure de la page', () => {
     const lien = page.locator('#lieu-habituel, #lieu:not(:has(#lieu-habituel))').locator('a', { hasText: T.pratique.lienCarte });
     await expect(lien).toHaveCount(1);
     const href = (await lien.getAttribute('href')) ?? '';
-    expect(href).toBe('https://www.google.com/maps/search/?api=1&query=48.64703,1.811268');
+    // Coordonnées actuelles du lieu habituel (modifiables dans l'administration).
+    const { latitude, longitude } = enTeteMd<{ latitude: number; longitude: number }>('src/content/reglages/lieu.md');
+    expect(href).toBe(`https://www.google.com/maps/search/?api=1&query=${latitude},${longitude}`);
     // Rien d'intégré : aucune image, iframe ni script de Google dans la page.
     await expect(page.locator('iframe, script[src*="google"], img[src*="google"]')).toHaveCount(0);
     await expect(lien).toHaveAttribute('target', '_blank');
@@ -88,7 +90,10 @@ test.describe('textes de Stéphanie', () => {
 
   test('« contactez-moi » renvoie vers #contact', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('#pratique a', { hasText: 'contactez-moi' })).toHaveAttribute('href', '#contact');
+    // Chaque « contactez-moi » de la section (texte de la pratique, encadrés des lieux) mène au formulaire.
+    const liens = page.locator('#pratique a', { hasText: 'contactez-moi' });
+    await expect(liens.first()).toBeVisible();
+    for (const href of await liens.evaluateAll((as) => as.map((a) => a.getAttribute('href')))) expect(href).toBe('#contact');
   });
 
   test('Qui est Fan 2 Harmonie : « cinq ans »', async ({ page }) => {

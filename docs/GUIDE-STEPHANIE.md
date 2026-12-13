@@ -101,7 +101,7 @@ le titre, le sous-titre, la devise, les petites lignes d’informations pratique
 
 Dans **« Réglages du site »**, **« Lieu de la pratique »** : nom du lieu, latitude et longitude
 (dans Google Maps, un clic droit sur le lieu les affiche), indications pour s’y rendre. **« Autre lieu »** ajoute
-le lieu par mauvais temps (videz son nom pour le retirer). Puis **Enregistrer**.
+le lieu par mauvais temps ; **« Autres lieux »** d’autres encadrés (vidéo WhatsApp…). Puis **Enregistrer**.
 
 Le nom du lieu est public : jamais d’adresse personnelle. Si le lieu change, modifiez aussi la première ligne de « Page d’accueil ».
 

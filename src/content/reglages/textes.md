@@ -10,7 +10,7 @@ rdv:
   repli: Changement de lieu
 pratique:
   accent: au cœur de la nature
-  titreLieu: Le lieu
+  titreLieu: Les lieux
   lienCarte: Ouvrir dans Google Maps
   titreLieuHabituel: Par beau temps
   titreAutreLieu: Par mauvais temps
