@@ -3,6 +3,7 @@ nom: Parc de Rambouillet
 latitude: 48.6468889
 longitude: 1.8128889
 autreLieu:
+  afficher: true
   nom: Jardin de la Motte, à Rambouillet
   indications: |-
     Par temps humide ou pluvieux, RDV au bout de la sente du Hazard, proche du croisement des rues Gambetta et Maurice Dechy.
@@ -11,7 +12,8 @@ autreLieu:
   latitude: 48.65002
   longitude: 1.81918
 autresLieux:
-  - titre: Par températures froides ou quand la pratique en extérieur n’est pas possible
+  - afficher: true
+    titre: Par températures froides ou quand la pratique en extérieur n’est pas possible
     nom: En vidéo sur WhatsApp
     icone: video
     texte: |-

@@ -94,6 +94,8 @@ export const lieuSchema = z.object({
   /** Autre lieu, par exemple par mauvais temps : affiché seulement si son nom est rempli. Tout facultatif. */
   autreLieu: z
     .object({
+      /** Interrupteur « Afficher sur le site » : décoché, l'encadré est caché mais son texte est gardé. */
+      afficher: z.boolean().optional(),
       nom: z.string().trim().max(120).optional(),
       indications: z.string().trim().max(500).optional(),
       latitude: z.number().min(-90).max(90).optional(),
@@ -107,6 +109,8 @@ export const lieuSchema = z.object({
   autresLieux: z
     .array(
       z.object({
+        /** Interrupteur « Afficher sur le site » : décoché, l'encadré est caché mais son texte est gardé. */
+        afficher: z.boolean().optional(),
         titre: z.string().trim().max(100).optional(),
         nom: z.string().trim().max(60).optional(),
         icone: z.enum(ICONES_LIEU).optional(),

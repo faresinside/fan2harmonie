@@ -61,7 +61,7 @@ const textes = await petitsTextes();
 const avecIndications = Boolean(lieuEntree.body?.trim());
 // Autre lieu (par mauvais temps) : affiché seulement si son nom est rempli ; GPS seulement si les deux nombres le sont.
 const autre = lieu.autreLieu;
-const autreNom = autre?.nom?.trim() || undefined;
+const autreNom = (autre?.afficher !== false && autre?.nom?.trim()) || undefined;
 const autreLieu = autreNom
   ? {
       titre: textes.pratique.titreAutreLieu,
@@ -79,7 +79,7 @@ const autreLieu = autreNom
 const markdown = await createMarkdownProcessor();
 const lieuxEnPlus = await Promise.all(
   (lieu.autresLieux ?? [])
-    .filter((l) => l.titre?.trim() && l.texte?.trim())
+    .filter((l) => l.afficher !== false && l.titre?.trim() && l.texte?.trim())
     .map(async (l, i) => ({
       id: `lieu-plus-${i + 1}`,
       titre: l.titre!.trim(),

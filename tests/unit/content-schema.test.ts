@@ -106,6 +106,8 @@ describe('lieuSchema', () => {
     expect(lieuSchema.safeParse({ ...base, autresLieux: [{}] }).success).toBe(true);
     expect(lieuSchema.safeParse({ ...base, autresLieux: [{ titre: 'Froid', texte: '[contactez-moi](#contact)', icone: 'video' }] }).success).toBe(true);
     expect(lieuSchema.safeParse({ ...base, autresLieux: [{ icone: 'fusee' }] }).success).toBe(false);
+    expect(lieuSchema.safeParse({ ...base, autresLieux: [{ afficher: false, titre: 'Froid', texte: 'a' }] }).success).toBe(true);
+    expect(lieuSchema.safeParse({ ...base, autreLieu: { afficher: false, nom: 'Jardin' } }).success).toBe(true);
     expect(lieuSchema.safeParse({ ...base, autresLieux: Array.from({ length: 5 }, () => ({})) }).success).toBe(false);
   });
 

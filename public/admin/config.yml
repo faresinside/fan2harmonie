@@ -342,6 +342,12 @@ collections:
             collapsed: true
             hint: Le lieu de repli quand il fait mauvais. Affiché sous le lieu habituel seulement si son nom est rempli ; videz le nom pour le retirer du site.
             fields:
+              - name: afficher
+                label: Afficher sur le site
+                widget: boolean
+                default: true
+                required: false
+                hint: Désactivez pour cacher cet encadré du site sans perdre son texte ; réactivez pour le remettre.
               - name: nom
                 label: Nom du lieu
                 widget: string
@@ -377,9 +383,15 @@ collections:
             required: false
             collapsed: true
             max: 4
-            summary: '{{titre}}'
+            summary: "{{titre}}{{afficher | ternary('', ' (caché)')}}"
             hint: D’autres façons de pratiquer, chacune dans son encadré sous les lieux habituels (par exemple les séances en vidéo par WhatsApp). 4 au maximum. Un encadré sans titre ou sans texte n’est pas affiché.
             fields:
+              - name: afficher
+                label: Afficher sur le site
+                widget: boolean
+                default: true
+                required: false
+                hint: Désactivez pour cacher cet encadré du site sans perdre son texte ; réactivez pour le remettre.
               - name: titre
                 label: Titre de l’encadré
                 widget: string
