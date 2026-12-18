@@ -1,7 +1,7 @@
 ---
 rdv:
   accent: Prévenez-moi  &  Rejoignez-moi
-  aucuneDate: Prochaines dates bientôt
+  aucuneDate: Prochaines dates aux beaux jours ... Espérons Mars/Avril !
   prochain: Prochain rendez-vous
   annule: Annulé
   lienPratique: Quelle pratique et tenue ?
