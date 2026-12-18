@@ -23,4 +23,4 @@ autresLieux:
       Si vous êtes intéressé(e), [contactez-moi](#contact) pour m’indiquer votre numéro de téléphone. Cette information me permettra d’organiser une séance par WhatsApp.
 ---
 
-RDV dans un Sous-bois dans le **Parc de Rambouillet**, à gauche du parking  au début de la rue de la ferme vers la bergerie. Vous me reconnaîtrez avec le fanion « Fan 2 Harmonie » (logo du site) !
+RDV dans  le **Parc de Rambouillet** dans un sous-bois dans**t**, à gauche du parking  au début de la rue de la ferme vers la bergerie. Vous me reconnaîtrez avec le fanion « Fan 2 Harmonie » (logo du site) !
