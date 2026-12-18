@@ -6,8 +6,7 @@ autreLieu:
   afficher: true
   nom: Jardin de la Motte, à Rambouillet
   indications: |-
-    Par temps humide ou pluvieux, RDV au bout de la sente du Hazard, proche du croisement des rues Gambetta et Maurice Dechy.
-    Vous me reconnaîtrez avec le fanion « Fan 2 Harmonie » (logo du site) !
+    RDV au bout de la sente du Hazard,  au croisement des rues Gambetta et Maurice Dechy. Vous me reconnaîtrez avec le fanion « Fan 2 Harmonie » (logo du site) !
     Plus facile pour me trouver 😉
   latitude: 48.65002
   longitude: 1.81918
@@ -24,6 +23,4 @@ autresLieux:
       Si vous êtes intéressé(e), [contactez-moi](#contact) pour m’indiquer votre numéro de téléphone. Cette information me permettra d’organiser une séance par WhatsApp.
 ---
 
-Sous-bois dans le **Parc de Rambouillet**, au début de la rue de la ferme vers la bergerie\
-Vous pourrez vous garer au parking rue de la ferme. Le lieu se trouve à gauche de ce parking.\
-Vous me reconnaîtrez avec le fanion « Fan 2 Harmonie » (logo du site) !
+RDV dans un Sous-bois dans le **Parc de Rambouillet**, à gauche du parking  au début de la rue de la ferme vers la bergerie. Vous me reconnaîtrez avec le fanion « Fan 2 Harmonie » (logo du site) !
